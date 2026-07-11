@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0b0b0f;
+  }
+  body {
+    @apply bg-base text-ink bg-spotlight bg-no-repeat min-h-screen;
+  }
+  html.font-arabic body {
+    font-family: var(--font-arabic), "Tajawal", "Cairo", sans-serif;
+  }
+  html.font-latin body {
+    font-family: var(--font-latin), "Inter", sans-serif;
+  }
+
+  /* RTL/LTR logical spacing helpers used throughout instead of left/right */
+  [dir="rtl"] .flip-x {
+    transform: scaleX(-1);
+  }
+
+  ::selection {
+    background: rgba(212, 175, 55, 0.35);
+    color: #f5f3ec;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.03) 25%,
+      rgba(255, 255, 255, 0.08) 37%,
+      rgba(255, 255, 255, 0.03) 63%
+    );
+    background-size: 400% 100%;
+    @apply animate-shimmer;
+  }
+}
